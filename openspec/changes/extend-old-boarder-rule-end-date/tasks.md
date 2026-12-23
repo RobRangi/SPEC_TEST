@@ -2,8 +2,8 @@
 
 ## 1. Change the end date
 
-- [ ] 1.1 Change the `boarder_rule_cutoff` default from `02MAR2027` to `01APR2028` in `hsg_tenancy_income_changes_n_weeks_v10.sas`. Verify the diff shows no other executable line changed.
-- [ ] 1.2 Change the date in the 30OCT2026 change-log line to `01APR2028`, and add a v11 entry citing REQ-001, the previous date and the new date. Verify `02MAR2027` appears only in the v11 entry, and that no semicolon falls inside the comment text.
+- [x] 1.1 Change the `boarder_rule_cutoff` default from `02MAR2027` to `01APR2028` in `hsg_tenancy_income_changes_n_weeks_v10.sas`. Verify the diff shows no other executable line changed.
+- [x] 1.2 Change the date in the 30OCT2026 change-log line to `01APR2028`, and add a v11 entry citing REQ-001, the previous date and the new date. Verify `02MAR2027` appears only in the v11 entry, and that no semicolon falls inside the comment text.
 - [ ] 1.3 Update the `boarder_rule_cutoff` row in the DEV `HSGDAY.CONTROL_TABLE` from `02MAR2027` to `01APR2028`, leaving its effective and expiry dates alone. Verify exactly one row changed and the next run logs `BOARDER_RULE_CUTOFF=01APR2028`.
 
 ## 2. Test in DEV
