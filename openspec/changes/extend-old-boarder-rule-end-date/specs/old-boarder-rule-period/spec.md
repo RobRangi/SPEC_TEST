@@ -23,7 +23,7 @@ The report SHALL treat the Old Boarder Rule as active when the order date is bef
 
 #### Scenario: Control table supplies the end date
 - **WHEN** the control table holds an end date that is effective on the extract date
-- **THEN** the report uses the control table date instead of 01 April 2028
+- **THEN** the report uses the control table date, whatever the program default is
 
 ### Requirement: Task suppression under the Old Boarder Rule
 The report SHALL raise no task for a review case when the Old Boarder Rule is active and the Old Boarder Rule estimate minus the current IRR is within the materiality window. Once the rule has ended, that estimate SHALL NOT suppress a task.
