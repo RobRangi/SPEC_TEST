@@ -26,6 +26,6 @@ None.
 ## Impact
 
 - **Code**: `hsg_tenancy_income_changes_n_weeks_v10.sas`. The date appears twice: the `boarder_rule_cutoff` default (line 328) and a change-log line (line 205).
-- **Control table**: the DEV copy of `HSGDAY.CONTROL_TABLE` has a `boarder_rule_cutoff` row holding 02MAR2027, effective 01JAN1900 to 31DEC9999. It overrides the program default, so changing the program alone would have no effect. The row must be updated in every environment. Only the DEV copy has been seen.
+- **Control table**: the DEV copy of `HSGDAY.CONTROL_TABLE` has a `boarder_rule_cutoff` row holding 02MAR2027, effective 01JAN1900 to 31DEC9999. It overrides the program default, so changing the program alone would have no effect. The v10 control table script, which adds this row with the old date, had not been run in DEV until this change was tested, so other environments may have no row yet. Each one must end up with 01APR2028, or with no row. Only the DEV copy has been seen.
 - **Outputs**: the S2P file, the suppressed-records file and the `HSGDAY` history table keep their current columns until 31 March 2028.
 - **Timing**: both changes must be in production before the run for order date 02 March 2027.

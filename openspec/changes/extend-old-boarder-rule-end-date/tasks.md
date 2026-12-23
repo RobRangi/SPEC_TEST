@@ -15,8 +15,9 @@
 
 ## 3. Prepare the release
 
-- [ ] 3.1 Prepare the same row update for each remaining environment, including production, to go with the program release. Verify by querying `HSGDAY.CONTROL_TABLE` there first for `boarder_rule_cutoff`, under both the program name and `GLOBAL`.
-- [ ] 3.2 Tell the S2P team the Old Boarder Rule columns now stay until 31 March 2028. Verify they have acknowledged it.
+- [ ] 3.1 Change the end date in the v10 control table script from `02MAR2027` to `01APR2028`, so that running it cannot bring the old date back. Verify the script no longer contains `02MAR2027`.
+- [ ] 3.2 For each remaining environment, including production, query `HSGDAY.CONTROL_TABLE` for `boarder_rule_cutoff`. If the row is missing, plan to run the corrected v10 script. If it holds `02MAR2027`, plan to run the row update. Verify the plan for each environment is recorded with the release.
+- [ ] 3.3 Tell the S2P team the Old Boarder Rule columns now stay until 31 March 2028. Verify they have acknowledged it.
 
 ## Workflow follow-up
 

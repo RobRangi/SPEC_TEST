@@ -33,9 +33,10 @@ Line 3401 mentions 02MAR2026. That is the start of the New Boarder Rule, not the
 - [The program is released but a control table row still holds 02MAR2027] → Update the row in the same release, and confirm the logged `BOARDER_RULE_CUTOFF` afterwards.
 - [Full runs for 2028 order dates cannot be tested now, because the rates for those years are not loaded] → Test the date boundary on the Section 1 step alone. Test full runs on a current order date, using the control table to put the end date on either side of it.
 - [The S2P file loses its Old Boarder Rule columns on 01 April 2028, the same day new AGA rates apply] → Tell the S2P team the new date. The combined change makes that day's results harder to reconcile.
+- [The v10 control table script is run after this release and adds the row with 02MAR2027] → Correct the date in that script before it is used in any other environment.
 
 ## Migration Plan
 
-1. Update the `boarder_rule_cutoff` row to 01APR2028 in each environment, with the program release.
+1. In each environment, with the program release, update the `boarder_rule_cutoff` row to 01APR2028. Where the row is missing, run the corrected v10 control table script instead.
 2. Complete both before the run for order date 02 March 2027.
 3. To roll back, set the row back to 02MAR2027. The program does not need to be restored.
