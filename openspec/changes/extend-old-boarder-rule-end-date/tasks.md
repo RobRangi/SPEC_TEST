@@ -8,7 +8,7 @@
 
 ## 2. Test in DEV
 
-- [ ] 2.1 Run the Section 1 end-date step alone for order dates 20270301, 20270302, 20280331 and 20280401. Verify `ob_active` is 1, 1, 1 and 0.
+- [x] 2.1 Run the Section 1 end-date step alone for order dates 20270301, 20270302, 20280331 and 20280401. Verify `ob_active` is 1, 1, 1 and 0.
 - [ ] 2.2 Run the full program for a current order date before and after both changes. Verify PROC COMPARE finds no differences in the main extract, the S2P feed or the suppressed records.
 - [ ] 2.3 Run the full program with the control table row temporarily set to the day after the order date. Verify the Old Boarder Rule columns are in both files and `OT_OB` suppression still applies.
 - [ ] 2.4 Repeat with the row set to the order date. Verify the Old Boarder Rule columns are gone from both files, no row has reason `OT_OB`, and the New Boarder Rule estimates are unchanged. Set the row back to `01APR2028` afterwards.
