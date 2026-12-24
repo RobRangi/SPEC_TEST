@@ -121,6 +121,18 @@
 **** CHANGE CONTROL LOG (LATEST FIRST)                                          ****;
 ************************************************************************************;
 ****                                                                            ****;
+**** 24DEC2026  Rob Rangi      REQ-001                                          ****;
+****            v11: Old Boarder Rule end date moved to 01APR2028.              ****;
+****              boarder_rule_cutoff default changed from 02MAR2027. Some      ****;
+****                clients had their IRR recalculated under the old rule       ****;
+****                after the New Boarder Rule was introduced.                  ****;
+****              A control-table row overrides this default. Update any        ****;
+****                boarder_rule_cutoff row with this release.                  ****;
+****              OT/OB and the OLD columns stay active until that date.        ****;
+****              Runs from 02MAR2027 to 31MAR2028 now suppress cases that      ****;
+****                match only OT/OB. Before, most would raise an S2P task.     ****;
+****              No change to any calculation.                                 ****;
+****                                                                            ****;
 **** 09NOV2026  Rob Rangi      DMAID-15928 / DMAID-15938                        ****;
 ****            v10: S2P column-name registration (business request             ****;
 ****              09NOV2026). Variables renamed back to production S2P names:   ****;
@@ -202,7 +214,7 @@
 ****              MFTC top-up on each, no task if any active difference is in   ****;
 ****              -1..+4. Old threshold rolls with the latest 1 April AGA date. ****;
 ****              OT/OB and the OLD income/JS columns retire on                 ****;
-****              boarder_rule_cutoff (default 02MAR2027). OT/NB is permanent.  ****;
+****              boarder_rule_cutoff (default 01APR2028). OT/NB is permanent.  ****;
 ****            19.03/19.05/19.06 OLD IRR (new threshold, old boarder rule)     ****;
 ****              comparison removed by BA decision 30OCT2026, replaced above.  ****;
 ****            AGA: income-change event history since last IRR change (SRTE    ****;
@@ -325,7 +337,7 @@ run;
 *-----------------------------------------------------------------------------;
 
 %default_param(aga_effective_date, &aga_default.);
-%default_param(boarder_rule_cutoff, 02MAR2027);
+%default_param(boarder_rule_cutoff, 01APR2028);
 %default_param(aga_chgtp, '117' '118' '119' '120' '136' '142' '185' '194' '456');
 %default_param(aga_income_scope, SINCE_LAST_IRR);
 %default_param(aga_rows_to_s2p, N);
