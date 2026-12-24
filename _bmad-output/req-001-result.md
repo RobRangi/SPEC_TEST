@@ -39,7 +39,7 @@ The default for `boarder_rule_cutoff` moved from 02 March 2027 to 01 April 2028.
 ## Rulings
 
 - The 30OCT2026 change-log entry was updated, because REQ-001 says every reference. If this is wrong, restore one line.
-- The end date stays exclusive, as before. 31 March 2028 is the last run date with the Old Boarder Rule. If the rule should include 01 April 2028, the cutoff must be 02APR2028.
+- The end date stays exclusive, as before. 31 March 2028 is the last run date with the Old Boarder Rule. Confirmed by Rob Rangi on 24 December 2026.
 - The file name keeps `v10`. The new change-log entry is labelled v11.
 
 ## Review
